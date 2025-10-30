@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mix Bar by Jägermeister</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #1a1a1a;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    h1 { color: #ff6600; text-align:center; }
+    select, button {
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background-color: #ff6600;
+      color: #fff;
+      cursor: pointer;
+    }
+    .cocktail {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #ff6600;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠🍸 AI Mix Bar by Jägermeister</h1>
+  <p>Answer 3 questions and get your Halloween cocktail!</p>
+
+  <form id="quizForm">
+    <label>1. Your Halloween vibe:</label><br>
+    <select id="vibe" required>
+      <option value="">Select</option>
+      <option value="Dark & mysterious">🧛 Dark & mysterious</option>
+      <option value="Playful & mischievous">🎭 Playful & mischievous</option>
+      <option value="Bold & spooky">💀 Bold & spooky</option>
+    </select><br>
+
+    <label>2. Potion base (besides Jägermeister):</label><br>
+    <select id="base" required>
+      <option value="">Select</option>
+      <option value="Chocolate / coffee">🍫 Chocolate / coffee</option>
+      <option value="Citrus / sour">🍋 Citrus / sour</option>
+      <option value="Herbal / refreshing">🌿 Herbal / refreshing</option>
+    </select><br>
+
+    <label>3. Haunted garnish:</label><br>
+    <select id="garnish" required>
+      <option value="">Select</option>
+      <option value="Smoked cinnamon">🔥 Smoked cinnamon</option>
+      <option value="Grenadine blood drizzle">🩸 Grenadine “blood” drizzle</option>
+      <option value="Dry ice mist">🧊 Dry ice mist</option>
+    </select><br>
+
+    <button type="submit">Summon Cocktail</button>
+  </form>
+
+  <div id="result" class="cocktail" style="display:none;"></div>
+
+  <script>
+    const form = document.getElementById('quizForm');
+    const resultDiv = document.getElementById('result');
+
+    // Predefined "AI-like" cocktail recipes
+    const cocktails = [
+      {
+        vibe: "Dark & mysterious",
+        base: "Chocolate / coffee",
+        garnish: "Smoked cinnamon",
+        text: `🍹 <strong>Midnight Ritual</strong><br>
+Ingredients: 45ml Jägermeister, 15ml espresso, 15ml coffee liqueur, 10ml vanilla syrup<br>
+Instructions: Shake with ice, strain into coupe glass, garnish with cocoa powder<br>
+Tagline: Dark, mysterious, and slightly sweet — perfect for vampires 🧛`
+      },
+      {
+        vibe: "Playful & mischievous",
+        base: "Citrus / sour",
+        garnish: "Grenadine blood drizzle",
+        text: `🍹 <strong>Wicked Citrus Fang</strong><br>
+Ingredients: 40ml Jägermeister, 20ml lemon juice, 15ml orange liqueur, 10ml simple syrup<br>
+Instructions: Shake with ice, strain into rocks glass over ice, garnish with grenadine drizzle<br>
+Tagline: Tangy, sharp, and mischievous — bite into the night 🎭`
+      },
+      {
+        vibe: "Bold & spooky",
+        base: "Herbal / refreshing",
+        garnish: "Dry ice mist",
+        text: `🍹 <strong>Haunted Herb Fog</strong><br>
+Ingredients: 50ml Jägermeister, 15ml elderflower liqueur, 20ml tonic water, fresh mint<br>
+Instructions: Build in highball glass, stir gently, top with dry ice for fog effect<br>
+Tagline: Refreshing, eerie, and bold — a ghostly herbal delight 💀`
+      }
+    ];
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const vibe = document.getElementById('vibe').value;
+      const base = document.getElementById('base').value;
+      const garnish = document.getElementById('garnish').value;
+
+      // Simple matching logic
+      let cocktail = cocktails.find(c => c.vibe === vibe && c.base === base && c.garnish === garnish);
+      // If no exact match, fallback to vibe match
+      if(!cocktail){
+        cocktail = cocktails.find(c => c.vibe === vibe) || cocktails[0];
+      }
+
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = cocktail.text;
+    });
+  </script>
+</body>
+</html>
